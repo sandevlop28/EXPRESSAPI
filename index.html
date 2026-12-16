@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Employees</title>
+</head>
+<body>
+  <h1>Employee Names</h1>
+  <ul id="list"></ul>
+
+  <script>
+      fetch("http://localhost:3000/api/employees")
+      .then((res) => res.json())
+      .then((data) => {
+        const list = document.getElementById("list");
+        data.forEach((emp) => {
+          const li = document.createElement("li");
+          li.textContent = `${emp.EmployeeName} - ₹${emp.Salary}`;
+          list.appendChild(li);
+        });
+      })
+      .catch((err) => console.error("Error:", err));
+  </script>
+</body>
+</html>
